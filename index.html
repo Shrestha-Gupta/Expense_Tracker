@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+
+    <header class="navbar">
+
+        <div class="logo-section">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <div>
+                <h2>Expense Tracker</h2>
+                <span>Your Personal Finance Dashboard</span>
+            </div>
+
+        </div>
+
+        <div class="nav-actions">
+
+            <button class="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button class="export-btn">
+                <i class="fa-solid fa-download"></i>
+                Export
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Hero Section -->
+
+    <section class="hero-card">
+
+        <div class="hero-left">
+
+            <span class="hero-label">
+                Available Balance
+            </span>
+
+            <h1 id="balance">
+                ₹00
+            </h1>
+
+            <p>
+                Track every expense and stay on top of your finances.
+            </p>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="hero-stat">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                <div>
+                    <span>Total Income</span>
+                    <h3 id="income">
+                        ₹ 00
+                    </h3>
+                </div>
+
+            </div>
+
+            <div class="hero-stat">
+
+                <i class="fa-solid fa-arrow-trend-down"></i>
+
+                <div>
+                    <span>Total Expense</span>
+                    <h3 id="expense">
+                        ₹ 00
+                    </h3>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Quick Action Chips -->
+
+    <section class="quick-actions">
+
+        <button class="chip" data-category="Salary">
+            <i class="fa-solid fa-briefcase"></i>
+            Salary
+        </button>
+
+        <button class="chip" data-category="Food">
+            <i class="fa-solid fa-burger"></i>
+            Food
+        </button>
+
+        <button class="chip" data-category="Travel">
+            <i class="fa-solid fa-plane"></i>
+            Travel
+        </button>
+
+        <button class="chip" data-category="Shopping">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Shopping
+        </button>
+
+        <button class="chip" data-category="Bills">
+            <i class="fa-solid fa-bolt"></i>
+            Bills
+        </button>
+
+        <button class="chip" data-category="Entertainment">
+            <i class="fa-solid fa-film"></i>
+            Entertainment
+        </button>
+
+        <button class="chip" data-category="Others">
+            <i class="fa-solid fa-question"></i>
+            Others
+        </button>
+
+    </section>
+
+    <!-- Stats -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>This Month Income</p>
+            <h3 id="monthlyIncome">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>This Month Expense</p>
+            <h3 id="monthlyExpense">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Savings Rate</p>
+            <h3 id="savingsRate">0</h3>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Transactions</p>
+            <h3 id="totalTransactions">0</h3>
+        </div>
+
+    </section>
+
+    <!-- Main Section -->
+
+    <section class="main-grid">
+
+        <!-- Add Transaction Form -->
+
+        <div class="form-card">
+
+            <div class="section-heading">
+
+                <h3>Add Transaction</h3>
+
+                <p>Create a new financial record</p>
+
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="input-group">
+
+                    <label>
+                        Transaction Title
+                    </label>
+
+                    <input
+                        id = "title";
+                        type="text"
+                        placeholder="e.g. Netflix Subscription"
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        Amount
+                    </label>
+
+                    <input
+                        id="amount"
+                        type="number"
+                        placeholder="Enter Amount"
+                    >
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        Category
+                    </label>
+
+                    <select id="category">
+
+                        <option>
+                            Food
+                        </option>
+
+                        <option>
+                            Travel
+                        </option>
+
+                        <option>
+                            Shopping
+                        </option>
+
+                        <option>
+                            Salary
+                        </option>
+
+                        <option>
+                            Bills
+                        </option>
+
+                        <option>
+                            Entertainment
+                        </option>
+
+                        <option>
+                            Others
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        Date
+                    </label>
+
+                    <input type="date" id="date">
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>
+                        Type
+                    </label>
+
+                    <select id="type">
+
+                        <option>
+                            Income
+                        </option>
+
+                        <option>
+                            Expense
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button class="add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Transaction
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Transaction Section -->
+
+        <div class="transactions-card">
+
+            <div class="transactions-header">
+
+                <div>
+
+                    <h3>
+                        Recent Transactions
+                    </h3>
+
+                    <span>
+                        Manage your expense history
+                    </span>
+
+                </div>
+
+                <select id="sort">
+                           
+                    <option value="newest">
+                        Sort By
+                    </option>
+                    <option value="newest">
+                        Newest First
+                    </option>
+                
+                    <option value="oldest">
+                        Oldest First
+                    </option>
+                
+                    <option value="high">
+                        Highest Amount
+                    </option>
+                
+                    <option value="low">
+                        Lowest Amount
+                    </option>
+                
+                </select>
+
+                <div class="filters">
+
+                    <input
+                        id="search"
+                        type="text"
+                        placeholder="Search..."
+                    >
+
+                    <select id="filter">
+
+                        <option>
+                            All Categories
+                        </option>
+
+                        <option>
+                            Food
+                        </option>
+
+                        <option>
+                            Travel
+                        </option>
+
+                        <option>
+                            Shopping
+                        </option>
+
+                        <option>
+                            Bills
+                        </option>
+
+                        <option>
+                            Salary
+                        </option>
+
+                        <option>
+                            Entertainment
+                        </option>
+
+                        <option>
+                            Others
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Transaction List -->
+
+            <ul id="transactionList" class="transaction-list">
+
+                <!-- Transactions will be dynamically added here -->
+
+            </ul>
+
+            <!-- Empty State -->
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <h3>
+                    No Transactions Yet
+                </h3>
+
+                <p>
+                    Add your first transaction and start tracking your expenses.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
+
